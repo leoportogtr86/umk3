@@ -346,10 +346,9 @@ export function renderCharacterPage(character, mode = 'notation') {
             src="${character.imageUrl}"
             alt="Imagem do personagem ${character.name}"
             class="pixel-border w-48 h-48 mx-auto mb-4 object-contain"
-            style="box-shadow: 0 0 4px 2px rgba(0,255,255,0.3);"
             onerror="this.onerror=null;this.src='';this.alt='${character.name}';this.classList.add('bg-gray-700','flex','items-center','justify-center');this.insertAdjacentHTML('afterend','<div class=\\'w-48 h-48 mx-auto mb-4 bg-gray-700 rounded-lg flex items-center justify-center text-gray-400 text-lg\\'>${character.name}</div>');this.remove();"
           />
-          <h1 class="pixel-font text-[2rem] font-bold text-mk-yellow" style="letter-spacing: 0.05em; text-shadow: 0 0 4px #ffff00, 0 0 8px #ffff00;">${character.name}</h1>
+          <h1 class="pixel-font text-[2rem] font-bold text-mk-yellow" style="letter-spacing: 0.02em;">${character.name}</h1>
         </header>
 
         ${renderToggle(mode)}
@@ -412,8 +411,8 @@ export function renderError(message) {
 /**
  * Renderiza um card individual de personagem com nome, imagem e link.
  * Cada card é um item de lista acessível com role="listitem".
- * Aplica classes temáticas: pixel-border, card-hover-glow, card-enter.
- * Usa --card-index para animação sequencial de entrada.
+ * Aplica borda de seleção e realce visual ao foco.
+ * Mantém o índice estável dos cards.
  * @param {import('./data.js').CharacterSummary} character - Dados do personagem
  * @param {number} [index=0] - Índice do card na grid para animação sequencial
  * @returns {string} HTML string do card
@@ -422,7 +421,7 @@ export function renderCharacterCard(character, index = 0) {
   return `
     <div role="listitem" class="pixel-border card-hover-glow card-enter" style="--card-index: ${index}">
       <a href="#/personagem/${character.slug}"
-         class="block bg-mk-accent overflow-hidden min-w-[44px] min-h-[44px] hover:scale-105 hover:border-[#ffff00] focus-within:scale-105 focus-within:border-[#ffff00] transition-transform duration-200"
+         class="block bg-mk-accent overflow-hidden min-w-[44px] min-h-[44px] h-full"
          aria-label="Ver comandos de ${character.name}">
         <div class="aspect-square overflow-hidden bg-mk-secondary flex items-center justify-center">
           <img src="${character.imageUrl}"
@@ -432,7 +431,7 @@ export function renderCharacterCard(character, index = 0) {
                onerror="this.onerror=null;this.src='';this.alt='${character.name}';this.classList.add('bg-mk-secondary','flex','items-center','justify-center')">
         </div>
         <div class="p-3 text-center">
-          <h2 class="text-sm sm:text-base font-semibold text-gray-100 truncate">${character.name}</h2>
+          <h2 class="text-sm sm:text-base font-semibold text-gray-100 break-words">${character.name}</h2>
         </div>
       </a>
     </div>
@@ -441,7 +440,7 @@ export function renderCharacterCard(character, index = 0) {
 
 /**
  * Renderiza a grade responsiva de personagens.
- * Coluna única em mobile (< 640px), 2 colunas em sm, 3 em md, 4 em lg.
+ * Até 359px uma coluna, duas no restante do mobile, três em md e quatro em lg.
  * Cada card recebe --card-index incremental para animação sequencial.
  * @param {import('./data.js').CharacterSummary[]} characters - Lista de personagens
  * @returns {string} HTML string da grade
@@ -725,7 +724,7 @@ export function renderStoryPage(storyData) {
 
       <main>
         <header class="mb-8">
-          <h1 class="pixel-font text-[2rem] font-bold text-mk-magenta mb-4" style="letter-spacing: 0.05em; text-shadow: 0 0 4px #ff00ff, 0 0 8px #ff00ff;">${storyData.title}</h1>
+          <h1 class="pixel-font text-[2rem] font-bold text-mk-magenta mb-4" style="letter-spacing: 0.02em;">${storyData.title}</h1>
         </header>
 
         <div class="story-container font-mono text-[20px] leading-relaxed">
@@ -747,8 +746,8 @@ export function renderStoryPage(storyData) {
 export function renderHomePage(characters) {
   return `
     <header class="mb-8 text-center">
-      <h1 class="pixel-font title-glow text-[1.5rem] sm:text-[2rem] font-bold text-mk-primary mb-2 tracking-[0.05em]">★ SELECIONE SEU LUTADOR ★</h1>
-      <p class="text-mk-primary text-lg font-mono" style="text-shadow: 0 0 4px #00ffff, 0 0 8px #00ffff;">UMK3 Blog</p>
+      <h1 class="pixel-font title-glow text-[1.5rem] sm:text-[2rem] font-bold text-mk-primary mb-2 tracking-[0.05em]">Selecione seu lutador</h1>
+      <p class="text-gray-300 text-base">UMK3 Blog</p>
     </header>
     ${renderSearchBar('')}
     <main aria-live="polite" aria-atomic="false">
@@ -756,10 +755,9 @@ export function renderHomePage(characters) {
     </main>
     <nav class="mt-8" aria-label="Navegação para conteúdo adicional">
       <a href="#/story"
-         class="pixel-border block w-full text-center py-4 px-6 bg-gradient-to-r from-mk-accent to-mk-secondary border-2 border-purple-500 text-mk-magenta font-bold text-lg font-mono hover:text-white hover:border-mk-primary transition-all duration-200 shadow-md hover:shadow-lg min-h-[44px]"
-         style="border-color: #ff00ff; box-shadow: 0 0 4px rgba(255, 0, 255, 0.3);"
+         class="pixel-border block w-full text-center py-4 px-6 bg-mk-accent text-gray-100 font-semibold text-base hover:border-mk-primary transition-colors min-h-[44px]"
          aria-label="Conheça a história de Ultimate Mortal Kombat 3">
-        📖 Conheça a História de UMK3
+        Conheça a história de UMK3
       </a>
     </nav>
   `;

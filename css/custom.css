@@ -17,7 +17,7 @@ html, body {
 a,
 button,
 input {
-  transition: all 0.2s ease-in-out;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
 }
 
 /* Área de toque mínima para dispositivos móveis (Requisito 7.5) */
@@ -30,9 +30,9 @@ input {
   }
 }
 
-/* Estilo para foco visível (acessibilidade) — cor neon amarela com contraste ≥ 3:1 contra fundo mk-dark */
+/* Foco visível em amarelo, com contraste sobre fundo escuro. */
 :focus-visible {
-  outline: 2px solid #ffff00;
+  outline: 2px solid #e5cc71;
   outline-offset: 2px;
 }
 
@@ -69,7 +69,7 @@ input {
 
 /* Animação sutil para cards ao hover */
 .character-card:hover {
-  transform: translateY(-2px);
+  transform: none;
 }
 
 /* Estilo para a notação de comandos */
@@ -108,16 +108,7 @@ input {
   }
 }
 
-/*
- * Contraste de cores (Requisito 7.3):
- * text-gray-200 (#e5e7eb) sobre bg-mk-dark (#0d0d1a)
- * Razão de contraste: ~18.2:1 (supera amplamente o mínimo de 4.5:1 WCAG AA)
- * Ciano (#00ffff) sobre fundo escuro (#0d0d1a): ~16.7:1 ✓
- * Amarelo (#ffff00) sobre fundo escuro (#0d0d1a): ~19.6:1 ✓
- * Magenta (#ff00ff) sobre fundo escuro (#0d0d1a): ~6.5:1 ✓
- * Verde neon (#00e600) sobre fundo escuro (#0d0d1a): ~11.4:1 ✓
- * Amarelo (#ffff00) foco sobre fundo escuro (#0d0d1a): ~19.6:1 (contraste ≥ 3:1 ✓)
- */
+/* Cores pastelizadas sobre fundo escuro; foco amarelo com alto contraste. */
 
 /* ===== Tema 2D Game — Estilos Base (Requisitos 2.x, 3.x, 4.x, 8.5, 9.2, 9.6) ===== */
 
@@ -128,77 +119,35 @@ input {
 
 /* Pixel Border — borda temática estilo pixel art (Requisito 3.1, 3.2, 3.3, 3.4) */
 .pixel-border {
-  border: 2px solid var(--mk-primary, #00ffff);
+  border: 1px solid #3c4655;
   border-radius: 2px;
 }
 
-/* Scanline Effect — overlay CRT sutil (Requisito 4.1) */
-body::after {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 10;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0, 0, 0, 0.03) 2px,
-    rgba(0, 0, 0, 0.03) 4px
-  );
+/* A arte dos personagens fornece a textura arcade; as molduras ficam discretas. */
+.title-glow,
+.card-enter {
+  animation: none;
   opacity: 1;
 }
 
-/* Title Glow — pulsação neon no título principal (Requisito 4.4) */
-.title-glow {
-  animation: glow-pulse 2s ease-in-out infinite;
+.card-hover-glow:hover,
+.card-hover-glow:focus-within {
+  border-color: #81d8d3;
 }
 
-/* Card Hover Glow — efeito neon ao passar o mouse nos cards (Requisito 4.3, 3.5) */
-.card-hover-glow {
-  transition: all 200ms ease-in-out;
-}
-
-.card-hover-glow:hover {
-  box-shadow: 0 0 8px 4px rgba(0, 255, 255, 0.4);
-  border-color: #66ffff;
-}
-
-/* Card Enter — animação sequencial de entrada dos cards (Requisito 4.2) */
-@keyframes card-enter {
-  0% { opacity: 0; transform: scale(0.8); }
-  100% { opacity: 1; transform: scale(1); }
-}
-
-@keyframes glow-pulse {
-  0%, 100% { text-shadow: 0 0 4px #00ffff, 0 0 8px #00ffff; }
-  50% { text-shadow: 0 0 8px #00ffff, 0 0 16px #00ffff, 0 0 24px #00ffff; }
-}
-
-.card-enter {
-  animation: card-enter 300ms ease-out forwards;
-  animation-delay: calc(var(--card-index, 0) * 80ms);
-  opacity: 0;
-}
-
-/* Section Header — cabeçalho de seção com gradiente neon (Requisito 6.4) */
+/* Cabeçalhos de seção com uma linha de separação discreta. */
 .section-header {
   font-family: 'Press Start 2P', monospace;
-  border-bottom: 2px solid #00ffff;
-  border-image: linear-gradient(90deg, #00ffff, #ff00ff) 1;
+  border-bottom: 1px solid #3c4655;
   padding-bottom: 0.5rem;
 }
 
 /* Story Container — janela de diálogo estilo jogo (Requisito 7.3) */
 .story-container {
   background: #1a1a2e;
-  border: 2px solid #ff00ff;
+  border: 1px solid #3c4655;
   border-radius: 2px;
   padding: 24px;
-  box-shadow: 0 0 4px 2px rgba(255, 0, 255, 0.2);
 }
 
 @media (max-width: 767px) {
@@ -209,7 +158,7 @@ body::after {
 
 /* Command Token — tokens de comando estilizados (Requisito 6.3) */
 .command-token {
-  border: 1px solid #00ffff;
+  border: 1px solid #53616e;
   background: #2a2a3e;
   border-radius: 4px;
   font-family: monospace;
@@ -219,9 +168,9 @@ body::after {
 /* Search Bar Themed — barra de busca temática (Requisito 5.3) */
 .search-bar-themed {
   background: #1a1a2e;
-  border: 1px solid #00ffff;
-  font-family: 'VT323', 'Courier New', Courier, monospace;
-  border-radius: 2px;
+  border: 1px solid #53616e;
+  font-family: system-ui, sans-serif;
+  border-radius: 4px;
 }
 
 .search-bar-themed::placeholder {
@@ -229,8 +178,20 @@ body::after {
 }
 
 .search-bar-themed:focus {
-  border-color: #66ffff;
-  box-shadow: 0 0 4px 2px rgba(0, 255, 255, 0.2);
+  border-color: #81d8d3;
+}
+
+/* A grade mostra mais lutadores no celular sem diminuir as áreas de toque. */
+@media (min-width: 360px) and (max-width: 639px) {
+  .grid[aria-label="Lista de personagens"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+.pixel-font {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 /* ===== Acessibilidade — Redução de Movimento (Requisito 4.5, 8.5) ===== */
